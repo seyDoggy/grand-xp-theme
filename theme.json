@@ -1,0 +1,305 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"layout": {
+			"contentSize": "1064px",
+			"wideSize": "1280px"
+		},
+		"color": {
+			"defaultPalette": false,
+			"palette": [
+				{
+					"slug": "cream",
+					"color": "#f9efd6",
+					"name": "Warm Cream"
+				},
+				{
+					"slug": "cream-dark",
+					"color": "#eae0c7",
+					"name": "Cream Border / Dropdown"
+				},
+				{
+					"slug": "forest",
+					"color": "#0b2914",
+					"name": "Forest Dark"
+				},
+				{
+					"slug": "forest-hover",
+					"color": "#4c6a55",
+					"name": "Forest Hover"
+				},
+				{
+					"slug": "olive",
+					"color": "#42560c",
+					"name": "Olive Footer"
+				},
+				{
+					"slug": "olive-light",
+					"color": "#54691b",
+					"name": "Olive Card"
+				},
+				{
+					"slug": "canvas-dark",
+					"color": "#212a25",
+					"name": "Dark River Canvas"
+				},
+				{
+					"slug": "orange",
+					"color": "#d76025",
+					"name": "Brand Orange"
+				},
+				{
+					"slug": "orange-hover",
+					"color": "#ce561a",
+					"name": "Brand Orange Hover"
+				},
+				{
+					"slug": "orange-deep",
+					"color": "#b54f1c",
+					"name": "Brand Orange Deep"
+				},
+				{
+					"slug": "teal",
+					"color": "#51a0a7",
+					"name": "River Teal"
+				},
+				{
+					"slug": "white",
+					"color": "#ffffff",
+					"name": "White"
+				},
+				{
+					"slug": "charcoal",
+					"color": "#333333",
+					"name": "Charcoal"
+				}
+			]
+		},
+		"spacing": {
+			"blockGap": true,
+			"units": [ "px", "em", "rem", "%", "vw" ]
+		},
+		"typography": {
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"fontFamily": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+					"name": "Source Sans 3",
+					"slug": "source-sans-3",
+					"fontFace": [
+						{
+							"fontFamily": "Source Sans 3",
+							"fontWeight": "200 900",
+							"fontStyle": "normal",
+							"fontStretch": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/source-sans-3-latin-wght-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Source Sans 3",
+							"fontWeight": "200 900",
+							"fontStyle": "italic",
+							"fontStretch": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/source-sans-3-latin-wght-italic.woff2"
+							]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{
+					"slug": "small",
+					"size": "0.875rem",
+					"name": "Small"
+				},
+				{
+					"slug": "normal",
+					"size": "1rem",
+					"name": "Normal"
+				},
+				{
+					"slug": "medium",
+					"size": "1.416rem",
+					"name": "Medium"
+				},
+				{
+					"slug": "large",
+					"size": "1.618rem",
+					"name": "Large"
+				},
+				{
+					"slug": "huge",
+					"size": "2.291rem",
+					"name": "Huge"
+				},
+				{
+					"slug": "hero",
+					"size": "clamp(2.25rem, 4.5vw, 3.706rem)",
+					"name": "Hero"
+				}
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--canvas-dark)",
+			"text": "var(--wp--preset--color--white)"
+		},
+		"spacing": {
+			"blockGap": "1.5rem",
+			"padding": {
+				"top": "0px",
+				"bottom": "0px",
+				"left": "clamp(1.25rem, 3vw, 2.618rem)",
+				"right": "clamp(1.25rem, 3vw, 2.618rem)"
+			}
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--source-sans-3)",
+			"fontSize": "1rem",
+			"fontWeight": "400",
+			"lineHeight": "1.618"
+		},
+		"elements": {
+			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--teal)"
+				},
+				"typography": {
+					"textDecoration": "none"
+				},
+				":hover": {
+					"typography": {
+						"textDecoration": "underline"
+					}
+				}
+			},
+			"heading": {
+				"color": {
+					"text": "var(--wp--preset--color--white)"
+				},
+				"typography": {
+					"fontWeight": "300",
+					"lineHeight": "1.214"
+				},
+				"spacing": {
+					"margin": {
+						"top": "0px",
+						"bottom": "0.54em"
+					}
+				}
+			},
+			"h1": {
+				"typography": {
+					"fontSize": "clamp(2rem, 3.5vw, 2.618rem)",
+					"letterSpacing": "-0.02em"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "clamp(1.6rem, 2.5vw, 2rem)"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontSize": "1.618rem"
+				}
+			},
+			"h4": {
+				"typography": {
+					"fontSize": "1.416rem"
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--orange)",
+					"text": "var(--wp--preset--color--white)"
+				},
+				"border": {
+					"radius": "100px",
+					"width": "0px"
+				},
+				"spacing": {
+					"padding": {
+						"top": "0.618em",
+						"bottom": "0.618em",
+						"left": "1.416em",
+						"right": "1.416em"
+					}
+				},
+				"typography": {
+					"fontWeight": "600",
+					"lineHeight": "1.618",
+					"textDecoration": "none"
+				},
+				":hover": {
+					"color": {
+						"background": "var(--wp--preset--color--orange-hover)",
+						"text": "var(--wp--preset--color--white)"
+					}
+				},
+				":focus": {
+					"color": {
+						"background": "var(--wp--preset--color--orange-hover)",
+						"text": "var(--wp--preset--color--white)"
+					}
+				}
+			}
+		},
+		"blocks": {
+			"core/columns": {
+				"spacing": {
+					"margin": {
+						"top": "0px",
+						"bottom": "0px"
+					}
+				}
+			},
+			"core/button": {
+				"border": {
+					"radius": "100px"
+				},
+				"color": {
+					"background": "var(--wp--preset--color--orange)",
+					"text": "var(--wp--preset--color--white)"
+				}
+			},
+			"core/table": {
+				"color": {
+					"background": "transparent",
+					"text": "var(--wp--preset--color--white)"
+				},
+				"border": {
+					"color": "rgba(255, 255, 255, 0.3)"
+				}
+			},
+			"core/site-logo": {
+				"spacing": {
+					"margin": {
+						"top": "0px",
+						"bottom": "0px"
+					}
+				}
+			}
+		}
+	},
+	"templateParts": [
+		{
+			"name": "header",
+			"title": "Header",
+			"area": "header"
+		},
+		{
+			"name": "footer",
+			"title": "Footer",
+			"area": "footer"
+		}
+	]
+}

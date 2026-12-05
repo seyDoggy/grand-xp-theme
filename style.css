@@ -1,0 +1,466 @@
+/*
+Theme Name: Grand-XP Theme
+Theme URI: https://grand-experiences.com
+Author: Adam Merrifield
+Author URI: https://grand-experiences.com
+Description: Lightweight standalone WordPress block theme for Grand Experiences. Zero WooCommerce or Storefront dependencies; uses self-hosted Source Sans 3 and native theme.json layout.
+Version: 1.0.0
+Requires at least: 6.5
+Tested up to: 7.0
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: grand-xp-theme
+*/
+
+/* =========================================
+   1. GLOBAL BASICS & MAILPOET LIGHT MODE
+   ========================================= */
+*, *::before, *::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	overflow-x: hidden;
+	word-wrap: break-word;
+	-webkit-font-smoothing: antialiased;
+}
+
+strong, b {
+	font-weight: 600;
+}
+
+img {
+	height: auto;
+	max-width: 100%;
+	border-radius: 3px;
+}
+
+/* Preserve light canvas & dark text on MailPoet default pages */
+body.mailpoet_page-template-default {
+	background-color: #f9efd6;
+	color: #333333;
+}
+
+body.mailpoet_page-template-default h1,
+body.mailpoet_page-template-default h2,
+body.mailpoet_page-template-default h3,
+body.mailpoet_page-template-default h4,
+body.mailpoet_page-template-default h5,
+body.mailpoet_page-template-default h6 {
+	color: #333333;
+}
+
+/* Clean tables on dark canvas */
+body:not(.mailpoet_page-template-default) .wp-block-table table,
+body:not(.mailpoet_page-template-default) .wp-block-table tr,
+body:not(.mailpoet_page-template-default) .wp-block-table th,
+body:not(.mailpoet_page-template-default) .wp-block-table td {
+	background-color: transparent;
+	color: #ffffff;
+	border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Restrict Font Awesome SVG icons inside text & headings */
+p svg.svg-inline--fa,
+h1 svg.svg-inline--fa,
+h2 svg.svg-inline--fa,
+h3 svg.svg-inline--fa,
+h4 svg.svg-inline--fa,
+h5 svg.svg-inline--fa,
+h6 svg.svg-inline--fa {
+	height: 1em;
+	width: auto;
+	vertical-align: -0.125em;
+	display: inline-block;
+}
+
+/* Legacy Classic image alignment helpers */
+.aligncenter {
+	clear: both;
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.alignleft {
+	float: left;
+	margin: 0 1.5em 1em 0;
+}
+
+.alignright {
+	float: right;
+	margin: 0 0 1em 1.5em;
+}
+
+/* =========================================
+   2. HERO & CONTENT POLISH
+   ========================================= */
+.gxp-smart-title {
+	max-width: var(--wp--style--global--content-size, 1064px);
+	margin: 2.5rem auto 1.5rem auto;
+	padding-left: clamp(1.25rem, 3vw, 2.618rem);
+	padding-right: clamp(1.25rem, 3vw, 2.618rem);
+}
+
+.wp-block-post-content > .alignfull:first-child {
+	margin-top: 0;
+}
+
+.ge-product-header.wp-block-group.has-background {
+	padding: 0;
+}
+
+/* Preserve Storefront Cover Hero H1 visual scale */
+.wp-block-cover .wp-block-cover__inner-container h1 {
+	font-size: clamp(2.25rem, 4.5vw, 3.706rem);
+	margin-bottom: 0.236em;
+}
+
+/* Forms & Inputs (Comments, Search, WPForms fallback) */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+input[type="search"],
+textarea {
+	padding: 0.618em 0.875em;
+	background-color: #f2f2f2;
+	color: #333333;
+	border: 0;
+	border-radius: 4px;
+	box-sizing: border-box;
+	font-family: inherit;
+	font-size: 1rem;
+}
+
+textarea {
+	width: 100%;
+}
+
+button,
+input[type="button"],
+input[type="reset"],
+input[type="submit"],
+.button {
+	background-color: #d76025;
+	color: #ffffff;
+	border: 0;
+	border-radius: 100px;
+	padding: 0.618em 1.416em;
+	font-family: inherit;
+	font-weight: 600;
+	cursor: pointer;
+	text-decoration: none;
+	display: inline-block;
+	transition: background-color 0.2s ease;
+}
+
+button:hover,
+input[type="button"]:hover,
+input[type="reset"]:hover,
+input[type="submit"]:hover,
+.button:hover {
+	background-color: #ce561a;
+	color: #ffffff;
+	text-decoration: none;
+}
+
+/* Keep native WordPress Navigation hamburger/close buttons unstyled by generic button rule */
+.wp-block-navigation__responsive-container-open,
+.wp-block-navigation__responsive-container-close,
+.wp-block-navigation-submenu__toggle,
+.wp-block-accordion-heading__toggle {
+	background-color: transparent;
+	color: inherit;
+	border-radius: 0;
+	padding: 0.25em;
+}
+
+.wp-block-navigation__responsive-container-open:hover,
+.wp-block-navigation__responsive-container-close:hover,
+.wp-block-navigation-submenu__toggle:hover,
+.wp-block-accordion-heading__toggle:hover {
+	background-color: transparent;
+	color: inherit;
+}
+
+/* =========================================
+   3. HEADER & NAVIGATION
+   ========================================= */
+.gxp-site-header {
+	border-bottom: 1px solid #eae0c7;
+	position: relative;
+	z-index: 999;
+}
+
+.gxp-site-header .wp-block-site-logo img {
+	max-width: 300px;
+	height: auto;
+	border-radius: 0;
+}
+
+/* Make first top-level menu item ("Book Now" / "Find Your Experience") stand out */
+.gxp-primary-nav .wp-block-navigation__container > .wp-block-navigation-item:first-child > a {
+	text-transform: uppercase;
+	font-weight: 700;
+}
+
+.gxp-primary-nav a {
+	color: #0b2914;
+	text-decoration: none;
+	transition: color 0.2s ease;
+}
+
+.gxp-primary-nav a:hover,
+.gxp-primary-nav .current-menu-item > a {
+	color: #4c6a55;
+	text-decoration: none;
+}
+
+/* Desktop Dropdown Animation */
+@media (min-width: 782px) {
+	.gxp-primary-nav .wp-block-navigation__submenu-container {
+		min-width: 220px !important;
+		background-color: #eae0c7 !important;
+		border: 0 !important;
+		border-radius: 0 0 10px 10px;
+		box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+		overflow: hidden;
+		padding: 0;
+		transition: opacity 0.25s ease, transform 0.25s ease;
+	}
+
+	.gxp-primary-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+		padding: 0.75em 1.25em;
+		font-size: 0.9rem;
+		font-weight: 400;
+		width: 100%;
+	}
+
+	.gxp-primary-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover {
+		background-color: rgba(0, 0, 0, 0.04);
+	}
+}
+
+/* Header CTA (FareHarbor Book Now) */
+.header-book-now {
+	background-color: #d76025;
+	color: #ffffff !important;
+	padding: 12px 25px;
+	font-weight: 700;
+	text-transform: uppercase;
+	border-radius: 100px;
+	text-decoration: none;
+	display: inline-block;
+	white-space: nowrap;
+}
+
+.header-book-now:hover {
+	background-color: #ce561a;
+	color: #ffffff !important;
+}
+
+/* Sticky Mobile Footer CTA */
+@media (max-width: 781px) {
+	.header-cta-wrapper {
+		position: fixed;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		margin: 0;
+		padding: 10px 15px;
+		background-color: #42560c;
+		box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.15);
+		z-index: 99999;
+		width: 100%;
+	}
+
+	.header-book-now {
+		display: block;
+		width: 100%;
+		text-align: center;
+		font-size: 16px;
+	}
+
+	body.has-sticky-cta {
+		padding-bottom: 70px;
+	}
+}
+
+/* =========================================
+   4. FOOTER
+   ========================================= */
+.gxp-site-footer a:not(.wp-block-button__link) {
+	color: #ffffff;
+	text-decoration: none;
+}
+
+.gxp-site-footer a:not(.wp-block-button__link):hover {
+	text-decoration: underline;
+}
+
+.gxp-site-footer .popmake-newsletter {
+	cursor: pointer;
+	text-decoration: underline;
+}
+
+/* =========================================
+   5. BLOG & ARCHIVE CARDS + PAGINATION
+   ========================================= */
+.gxp-post-card {
+	background: linear-gradient(135deg, rgb(84, 105, 27) 0%, rgb(66, 86, 12) 100%);
+	padding: 20px;
+	border: 1px solid rgba(255, 255, 255, 0.05);
+	border-radius: 5px;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	height: 100%;
+}
+
+.gxp-post-card .wp-block-post-title {
+	margin-top: 0;
+}
+
+.gxp-post-card .wp-block-post-title a {
+	color: #f9efd6;
+	text-decoration: none;
+	transition: color 0.2s ease;
+}
+
+.gxp-post-card .wp-block-post-title a:hover {
+	color: #ffffff;
+}
+
+.gxp-post-card .wp-block-post-excerpt__more-link {
+	background-color: #d76025;
+	color: #ffffff;
+	border-radius: 4px;
+	padding: 10px 24px;
+	font-weight: 600;
+	margin-top: 15px;
+	display: inline-block;
+	text-decoration: none;
+	transition: background-color 0.2s ease;
+}
+
+.gxp-post-card .wp-block-post-excerpt__more-link:hover {
+	background-color: #b54f1c;
+	color: #ffffff;
+	text-decoration: none;
+}
+
+/* Pagination */
+.gxp-pagination .page-numbers,
+.gxp-pagination .wp-block-query-pagination-previous,
+.gxp-pagination .wp-block-query-pagination-next {
+	color: #f9efd6;
+	padding: 8px 14px;
+	border-radius: 4px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.gxp-pagination a.page-numbers:hover,
+.gxp-pagination .wp-block-query-pagination-previous:hover,
+.gxp-pagination .wp-block-query-pagination-next:hover {
+	background-color: rgba(255, 255, 255, 0.1);
+	color: #ffffff;
+}
+
+.gxp-pagination .page-numbers.current {
+	background-color: #d76025;
+	color: #ffffff;
+}
+
+/* Single Post Navigation & Comments */
+.gxp-post-navigation {
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+	padding-top: 1.5rem;
+	padding-bottom: 1.5rem;
+}
+
+.gxp-post-navigation a,
+.wp-block-comments a {
+	color: #f9efd6;
+}
+
+.gxp-post-navigation a:hover,
+.wp-block-comments a:hover {
+	color: #d76025;
+}
+
+/* =========================================
+   6. EXPERIENCE PRODUCT CARDS (CUSTOM CONTENT CLASS)
+   ========================================= */
+.wp-block-columns.experience-cards {
+	margin-top: 40px;
+}
+
+.wp-block-columns.experience-cards .wp-block-column {
+	border-radius: 10px;
+	padding: 15px;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+	display: flex;
+	flex-direction: column;
+}
+
+.experience-cards .wp-block-buttons > .wp-block-button {
+	margin: 0;
+}
+
+.experience-cards .wp-block-column:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+	border-color: #e65540;
+}
+
+.experience-cards .wp-block-column p {
+	flex-grow: 1;
+}
+
+.experience-cards .wp-block-column figure {
+	margin: -15px -15px 15px -15px;
+	width: calc(100% + 30px);
+	max-width: none;
+}
+
+.experience-cards .wp-block-column img {
+	border-radius: 10px 10px 0 0;
+	width: 100%;
+	height: 200px;
+	object-fit: cover;
+}
+
+.experience-cards .wp-block-image a {
+	display: block;
+	width: 100%;
+}
+
+.experience-cards .wp-block-image a img {
+	width: 100%;
+	display: block;
+}
+
+/* =========================================
+   7. RESPONSIVE VISIBILITY UTILITIES
+   ========================================= */
+@media screen and (max-width: 781px) {
+	.hide-on-mobile {
+		display: none !important;
+	}
+
+	.wp-block-column:empty {
+		display: none;
+	}
+}
+
+@media screen and (min-width: 782px) {
+	.hide-on-desktop {
+		display: none !important;
+	}
+}
