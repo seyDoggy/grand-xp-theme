@@ -4,7 +4,7 @@ Theme URI: https://grand-experiences.com
 Author: Adam Merrifield
 Author URI: https://grand-experiences.com
 Description: Lightweight standalone WordPress block theme for Grand Experiences. Zero WooCommerce or Storefront dependencies; uses self-hosted Source Sans 3 and native theme.json layout.
-Version: 1.0.1
+Version: 1.0.2
 Requires at least: 6.5
 Tested up to: 7.0
 Requires PHP: 7.4
@@ -35,6 +35,31 @@ img {
 	height: auto;
 	max-width: 100%;
 	border-radius: 3px;
+}
+
+iframe {
+	max-width: 100%;
+}
+
+.cmplz-placeholder-parent {
+	max-width: 100%;
+	overflow: hidden;
+}
+
+/* Remove vertical gap between top-level site regions (Header, Main, Footer) */
+.wp-site-blocks > * {
+	margin-block-start: 0;
+	margin-top: 0;
+}
+
+/* Dark canvas on Blog, Archives, Single Posts, Search, 404, and Block Editor */
+body.blog,
+body.archive,
+body.single-post,
+body.search,
+body.error404,
+.editor-styles-wrapper {
+	background-color: #212a25;
 }
 
 /* Preserve light canvas & dark text on MailPoet default pages */
@@ -115,13 +140,26 @@ h6 svg.svg-inline--fa {
 }
 
 .ge-product-header.wp-block-group.has-background {
-	padding: 0;
+	padding-top: 0;
+	padding-bottom: 0;
+}
+
+.ge-product-header > .wp-block-group.alignfull {
+	padding-left: var(--wp--style--root--padding-left, 1.25rem);
+	padding-right: var(--wp--style--root--padding-right, 1.25rem);
 }
 
 /* Preserve Storefront Cover Hero H1 visual scale */
 .wp-block-cover .wp-block-cover__inner-container h1 {
-	font-size: clamp(2.25rem, 4.5vw, 3.706rem);
+	font-size: 3.706em;
 	margin-bottom: 0.236em;
+}
+
+@media (max-width: 781px) {
+	.ge-product-header .wp-block-group.is-nowrap {
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
 }
 
 /* Forms & Inputs (Comments, Search, WPForms fallback) */
@@ -312,23 +350,27 @@ input[type="submit"]:hover,
 /* Sticky Mobile Footer CTA */
 @media (max-width: 781px) {
 	.header-cta-wrapper {
-		position: fixed;
-		bottom: 0;
-		left: 0;
-		right: 0;
-		margin: 0;
-		padding: 10px 15px;
+		position: fixed !important;
+		bottom: 0 !important;
+		left: 0 !important;
+		right: 0 !important;
+		width: 100% !important;
+		max-width: 100vw !important;
+		margin: 0 !important;
+		padding: 10px 15px !important;
 		background-color: #42560c;
 		box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.15);
 		z-index: 99999;
-		width: 100%;
+		float: none !important;
+		box-sizing: border-box !important;
 	}
 
 	.header-book-now {
-		display: block;
-		width: 100%;
+		display: block !important;
+		width: 100% !important;
 		text-align: center;
 		font-size: 16px;
+		box-sizing: border-box;
 	}
 
 	body.has-sticky-cta {
@@ -351,6 +393,34 @@ input[type="submit"]:hover,
 .gxp-site-footer .popmake-newsletter {
 	cursor: pointer;
 	text-decoration: underline;
+}
+
+/* Match live site's "+" Site Map toggle icon in footer */
+.gxp-site-footer .wp-block-details > summary {
+	list-style: none;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+}
+
+.gxp-site-footer .wp-block-details > summary::-webkit-details-marker {
+	display: none;
+}
+
+.gxp-site-footer .wp-block-details > summary::before {
+	content: "+";
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.2em;
+	height: 1.2em;
+	font-weight: 400;
+	transition: transform 0.2s ease-in-out;
+}
+
+.gxp-site-footer .wp-block-details[open] > summary::before {
+	transform: rotate(45deg);
 }
 
 /* =========================================

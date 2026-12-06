@@ -83,7 +83,7 @@
 			"units": [ "px", "em", "rem", "%", "vw" ]
 		},
 		"typography": {
-			"fluid": true,
+			"fluid": false,
 			"fontFamilies": [
 				{
 					"fontFamily": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
@@ -116,32 +116,37 @@
 			"fontSizes": [
 				{
 					"slug": "small",
-					"size": "0.875rem",
+					"size": "13px",
 					"name": "Small"
 				},
 				{
 					"slug": "normal",
-					"size": "1rem",
+					"size": "16px",
 					"name": "Normal"
 				},
 				{
 					"slug": "medium",
-					"size": "1.416rem",
+					"size": "20px",
 					"name": "Medium"
 				},
 				{
 					"slug": "large",
-					"size": "1.618rem",
+					"size": "36px",
 					"name": "Large"
 				},
 				{
+					"slug": "x-large",
+					"size": "42px",
+					"name": "Extra Large"
+				},
+				{
 					"slug": "huge",
-					"size": "2.291rem",
+					"size": "37px",
 					"name": "Huge"
 				},
 				{
 					"slug": "hero",
-					"size": "clamp(2.25rem, 4.5vw, 3.706rem)",
+					"size": "3.706rem",
 					"name": "Hero"
 				}
 			]
@@ -149,7 +154,7 @@
 	},
 	"styles": {
 		"color": {
-			"background": "var(--wp--preset--color--canvas-dark)",
+			"background": "var(--wp--preset--color--cream)",
 			"text": "var(--wp--preset--color--white)"
 		},
 		"spacing": {
@@ -198,23 +203,23 @@
 			},
 			"h1": {
 				"typography": {
-					"fontSize": "clamp(2rem, 3.5vw, 2.618rem)",
-					"letterSpacing": "-0.02em"
+					"fontSize": "2.618em",
+					"letterSpacing": "-1px"
 				}
 			},
 			"h2": {
 				"typography": {
-					"fontSize": "clamp(1.6rem, 2.5vw, 2rem)"
+					"fontSize": "2em"
 				}
 			},
 			"h3": {
 				"typography": {
-					"fontSize": "1.618rem"
+					"fontSize": "1.618em"
 				}
 			},
 			"h4": {
 				"typography": {
-					"fontSize": "1.416rem"
+					"fontSize": "1.416em"
 				}
 			},
 			"button": {
