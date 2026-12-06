@@ -4,7 +4,7 @@ Theme URI: https://grand-experiences.com
 Author: Adam Merrifield
 Author URI: https://grand-experiences.com
 Description: Lightweight standalone WordPress block theme for Grand Experiences. Zero WooCommerce or Storefront dependencies; uses self-hosted Source Sans 3 and native theme.json layout.
-Version: 1.0.0
+Version: 1.0.1
 Requires at least: 6.5
 Tested up to: 7.0
 Requires PHP: 7.4
@@ -102,6 +102,12 @@ h6 svg.svg-inline--fa {
 	margin: 2.5rem auto 1.5rem auto;
 	padding-left: clamp(1.25rem, 3vw, 2.618rem);
 	padding-right: clamp(1.25rem, 3vw, 2.618rem);
+}
+
+.wp-block-post-content > .alignfull,
+.is-layout-constrained > .alignfull {
+	margin-block-start: 0;
+	margin-top: 0;
 }
 
 .wp-block-post-content > .alignfull:first-child {
@@ -219,28 +225,69 @@ input[type="submit"]:hover,
 	text-decoration: none;
 }
 
-/* Desktop Dropdown Animation */
+/* Desktop Navigation Layout & Smooth Slide-Up Dropdown */
 @media (min-width: 782px) {
-	.gxp-primary-nav .wp-block-navigation__submenu-container {
-		min-width: 220px !important;
-		background-color: #eae0c7 !important;
-		border: 0 !important;
-		border-radius: 0 0 10px 10px;
-		box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-		overflow: hidden;
-		padding: 0;
-		transition: opacity 0.25s ease, transform 0.25s ease;
+	.gxp-site-header {
+		padding-bottom: 0 !important;
 	}
 
-	.gxp-primary-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
-		padding: 0.75em 1.25em;
-		font-size: 0.9rem;
-		font-weight: 400;
+	.gxp-site-header .gxp-primary-nav {
+		padding-top: 0 !important;
+		padding-bottom: 0 !important;
+	}
+
+	.gxp-site-header .gxp-primary-nav .wp-block-navigation__container > .wp-block-navigation-item {
+		position: relative;
+		padding-top: 1.15rem;
+		padding-bottom: 1.15rem;
+	}
+
+	.gxp-site-header .gxp-primary-nav.wp-block-navigation .has-child > .wp-block-navigation__submenu-container {
+		display: block;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		width: 220px !important;
+		min-width: 220px !important;
+		height: auto !important;
+		background-color: #eae0c7 !important;
+		border: 0 !important;
+		border-radius: 0 0 10px 10px !important;
+		box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+		overflow: hidden !important;
+		padding: 0;
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transform: translateY(20px);
+		transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out, visibility 0.3s ease-in-out !important;
+		z-index: 9999;
+	}
+
+	.gxp-site-header .gxp-primary-nav.wp-block-navigation .has-child:hover > .wp-block-navigation__submenu-container,
+	.gxp-site-header .gxp-primary-nav.wp-block-navigation .has-child:focus-within > .wp-block-navigation__submenu-container,
+	.gxp-site-header .gxp-primary-nav.wp-block-navigation .has-child .wp-block-navigation-submenu__toggle[aria-expanded="true"] ~ .wp-block-navigation__submenu-container {
+		opacity: 1 !important;
+		visibility: visible !important;
+		pointer-events: auto !important;
+		transform: translateY(0) !important;
+		overflow: hidden !important;
+	}
+
+	.gxp-site-header .gxp-primary-nav.wp-block-navigation .wp-block-navigation__submenu-container .wp-block-navigation-item {
 		width: 100%;
 	}
 
-	.gxp-primary-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover {
-		background-color: rgba(0, 0, 0, 0.04);
+	.gxp-site-header .gxp-primary-nav.wp-block-navigation .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+		padding: 0.875em 1.416em;
+		font-size: 0.875rem;
+		font-weight: 400;
+		width: 100%;
+		box-sizing: border-box;
+	}
+
+	.gxp-site-header .gxp-primary-nav.wp-block-navigation .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover {
+		background-color: rgba(0, 0, 0, 0.03);
 	}
 }
 
