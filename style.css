@@ -4,7 +4,7 @@ Theme URI: https://grand-experiences.com
 Author: Adam Merrifield
 Author URI: https://grand-experiences.com
 Description: Lightweight standalone WordPress block theme for Grand Experiences. Zero WooCommerce or Storefront dependencies; uses self-hosted Source Sans 3 and native theme.json layout.
-Version: 1.0.4
+Version: 1.0.5
 Requires at least: 6.5
 Tested up to: 7.0
 Requires PHP: 7.4
@@ -515,15 +515,22 @@ input[type="submit"]:hover,
    ========================================= */
 .wp-block-columns.experience-cards {
 	margin-top: 40px;
+	align-items: stretch !important;
 }
 
 .wp-block-columns.experience-cards .wp-block-column {
+	align-self: stretch !important;
 	border-radius: 10px;
 	padding: 15px;
 	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
 	transition: transform 0.3s ease, box-shadow 0.3s ease;
 	display: flex;
 	flex-direction: column;
+}
+
+.experience-cards .wp-block-buttons {
+	margin-top: auto !important;
+	padding-top: 1rem;
 }
 
 .experience-cards .wp-block-buttons > .wp-block-button {
