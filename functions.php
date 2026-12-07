@@ -19,7 +19,7 @@ function gxp_theme_setup() {
 }
 
 /**
- * 2. ENQUEUE THEME STYLESHEET
+ * 2. ENQUEUE THEME STYLESHEET & PRELOAD PRIMARY FONT
  */
 add_action( 'wp_enqueue_scripts', 'gxp_theme_enqueue_styles' );
 function gxp_theme_enqueue_styles() {
@@ -28,6 +28,15 @@ function gxp_theme_enqueue_styles() {
 		get_stylesheet_uri(),
 		array(),
 		wp_get_theme()->get( 'Version' )
+	);
+}
+
+add_action( 'wp_head', 'gxp_theme_preload_fonts', 1 );
+function gxp_theme_preload_fonts() {
+	$font_url = get_theme_file_uri( 'assets/fonts/source-sans-3-latin-wght-normal.woff2' );
+	printf(
+		"<link rel=\"preload\" as=\"font\" type=\"font/woff2\" href=\"%s\" crossorigin />\n",
+		esc_url( $font_url )
 	);
 }
 
