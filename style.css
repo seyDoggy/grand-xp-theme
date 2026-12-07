@@ -4,7 +4,7 @@ Theme URI: https://grand-experiences.com
 Author: Adam Merrifield
 Author URI: https://grand-experiences.com
 Description: Lightweight standalone WordPress block theme for Grand Experiences. Zero WooCommerce or Storefront dependencies; uses self-hosted Source Sans 3 and native theme.json layout.
-Version: 1.0.6
+Version: 1.0.7
 Requires at least: 6.5
 Tested up to: 7.0
 Requires PHP: 7.4
@@ -243,6 +243,134 @@ input[type="submit"]:hover,
 	max-width: 300px;
 	height: auto;
 	border-radius: 0;
+	display: block;
+}
+
+.gxp-site-header .wp-block-site-logo a {
+	display: block;
+	line-height: 0;
+}
+
+/* Accessible 44x44 tap target & clear contrast for mobile nav toggle buttons */
+.gxp-site-header .wp-block-navigation__responsive-container-open,
+.gxp-site-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close {
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0;
+	align-items: center;
+	justify-content: center;
+	color: #0b2914;
+	background-color: transparent;
+	border-radius: 4px;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.gxp-site-header .wp-block-navigation__responsive-container-open:hover,
+.gxp-site-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close:hover {
+	color: #0b2914;
+	background-color: rgba(11, 41, 20, 0.08);
+}
+
+.gxp-site-header .wp-block-navigation__responsive-container-open:focus-visible,
+.gxp-site-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close:focus-visible {
+	outline: 2px solid #0b2914;
+	outline-offset: 2px;
+}
+
+.gxp-site-header .wp-block-navigation__responsive-container-open svg,
+.gxp-site-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close svg {
+	width: 26px;
+	height: 26px;
+	fill: currentColor;
+	display: block;
+}
+
+.gxp-site-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close {
+	display: inline-flex;
+}
+
+/* Mobile Single-Row Header: Logo Left + Hamburger Toggle Right */
+@media (max-width: 781px) {
+	header.gxp-site-header {
+		padding-top: 0.5rem !important;
+		padding-bottom: 0.5rem !important;
+	}
+
+	header.gxp-site-header .gxp-header-inner {
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		width: 100%;
+	}
+
+	header.gxp-site-header .gxp-header-brand {
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: center;
+		justify-content: flex-start;
+		gap: 0;
+		margin-right: auto;
+		min-width: 0;
+		flex: 0 1 auto;
+	}
+
+	header.gxp-site-header .wp-block-site-logo {
+		margin: 0;
+		margin-right: auto;
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	header.gxp-site-header .wp-block-site-logo img {
+		width: auto !important;
+		height: auto;
+		max-width: clamp(165px, 55vw, 220px);
+		max-height: 54px;
+		object-fit: contain;
+	}
+
+	header.gxp-site-header .gxp-primary-nav {
+		flex: 0 0 auto;
+		width: auto;
+		justify-content: flex-end;
+		margin: 0 !important;
+		padding-top: 0 !important;
+		padding-bottom: 0 !important;
+	}
+
+	/* Keep mobile hamburger overlay active across the full mobile breakpoint (<= 781px) */
+	header.gxp-site-header .gxp-primary-nav .wp-block-navigation__responsive-container-open {
+		display: inline-flex;
+		margin-left: auto;
+	}
+
+	header.gxp-site-header .gxp-primary-nav .wp-block-navigation__responsive-container:not(.is-menu-open) {
+		display: none;
+	}
+
+	/* Graceful fallback if a DB-saved Header template part predates .gxp-header-inner */
+	header.gxp-site-header:not(:has(.gxp-header-inner)) {
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+	}
+
+	header.gxp-site-header:not(:has(.gxp-header-inner)) > .wp-block-group {
+		margin-left: 0 !important;
+		margin-right: auto !important;
+		min-width: 0;
+		flex: 0 1 auto;
+	}
+
+	header.gxp-site-header:not(:has(.gxp-header-inner)) > .gxp-primary-nav {
+		margin-left: 0 !important;
+		margin-right: 0 !important;
+		margin-block-start: 0 !important;
+	}
 }
 
 /* Make first top-level menu item ("Book Now" / "Find Your Experience") stand out */
@@ -267,6 +395,17 @@ input[type="submit"]:hover,
 @media (min-width: 782px) {
 	.gxp-site-header {
 		padding-bottom: 0 !important;
+	}
+
+	.gxp-site-header .gxp-header-inner {
+		flex-wrap: wrap;
+		row-gap: 0.75rem;
+	}
+
+	.gxp-site-header .gxp-header-brand,
+	.gxp-site-header .gxp-primary-nav {
+		flex: 1 0 100%;
+		width: 100%;
 	}
 
 	.gxp-site-header .gxp-primary-nav {

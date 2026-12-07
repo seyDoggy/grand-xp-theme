@@ -106,6 +106,32 @@ function gxp_theme_render_header_cta() {
 }
 
 /**
+ * 3b. MOBILE NAVIGATION 3-LINE HAMBURGER ICON
+ * Guarantees a crisp 3-line hamburger icon on .gxp-primary-nav even if the Header
+ * template part was saved in the Site Editor with WordPress's default 2-line icon.
+ */
+add_filter( 'render_block_core/navigation', 'gxp_theme_nav_hamburger_icon', 10, 2 );
+function gxp_theme_nav_hamburger_icon( $block_content, $block ) {
+	$class_name = isset( $block['attrs']['className'] ) ? $block['attrs']['className'] : '';
+	if ( false === strpos( $class_name, 'gxp-primary-nav' ) ) {
+		return $block_content;
+	}
+
+	$hamburger_svg = '<svg width="26" height="26" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+		. '<rect x="3" y="5.5" width="18" height="2" rx="1" fill="currentColor" />'
+		. '<rect x="3" y="11" width="18" height="2" rx="1" fill="currentColor" />'
+		. '<rect x="3" y="16.5" width="18" height="2" rx="1" fill="currentColor" />'
+		. '</svg>';
+
+	return preg_replace(
+		'/(<button\b[^>]*class="[^"]*\bwp-block-navigation__responsive-container-open\b[^"]*"[^>]*>\s*)<svg\b[^>]*>.*?<\/svg>/s',
+		'$1' . $hamburger_svg,
+		$block_content,
+		1
+	);
+}
+
+/**
  * 4. SMART TITLE VISIBILITY (ge_show_title)
  * Hides the template Post Title block on singular Pages & Posts unless
  * custom field 'ge_show_title' is set (preserves older title posts & newer Cover-hero posts).
