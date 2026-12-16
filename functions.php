@@ -51,6 +51,17 @@ function gxp_theme_get_cta_config() {
 
 	// Minimal fallback if grand-xp-core plugin is temporarily inactive.
 	$current_id = get_queried_object_id();
+	$custom_url = $current_id ? esc_url_raw( trim( (string) get_post_meta( $current_id, 'ge_header_cta_url', true ) ) ) : '';
+
+	if ( ! empty( $custom_url ) ) {
+		$custom_text = trim( (string) get_post_meta( $current_id, 'fh_cta_text', true ) );
+		return array(
+			'text'    => ! empty( $custom_text ) ? $custom_text : 'Book Your Adventure',
+			'url'     => $custom_url,
+			'onclick' => '',
+		);
+	}
+
 	if ( $current_id && get_post_meta( $current_id, 'ge_hide_header_cta', true ) ) {
 		$item_id = get_post_meta( $current_id, 'fh_item_id', true );
 		$flow_id = get_post_meta( $current_id, 'fh_flow_id', true );
@@ -97,10 +108,15 @@ function gxp_theme_render_header_cta() {
 		return '';
 	}
 
+	$onclick_attr = '';
+	if ( ! empty( $config['onclick'] ) ) {
+		$onclick_attr = ' onclick="' . esc_attr( $config['onclick'] ) . '"';
+	}
+
 	return sprintf(
-		'<div class="header-cta-wrapper"><a href="%s" onclick="%s" class="button header-book-now">%s</a></div>',
+		'<div class="header-cta-wrapper"><a href="%s"%s class="button header-book-now">%s</a></div>',
 		esc_url( $config['url'] ),
-		esc_attr( $config['onclick'] ),
+		$onclick_attr,
 		esc_html( $config['text'] )
 	);
 }

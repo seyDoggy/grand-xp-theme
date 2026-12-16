@@ -8,12 +8,20 @@ Built to replace the Storefront child theme with **zero WooCommerce or Storefron
 
 Pair this theme with the **Grand-XP Core Functionality** plugin (`grand-xp-core`), which provides:
 - Page Sections admin taxonomy (`page_section`) & Pages filter dropdown
-- Quick & Bulk Edit custom fields (`ge_show_title`, `fh_item_id`, `fh_flow_id`, `fh_cta_text`, `ge_hide_header_cta`)
+- Quick & Bulk Edit custom fields (`ge_show_title`, `fh_item_id`, `fh_flow_id`, `fh_cta_text`, `ge_header_cta_url`, `ge_hide_header_cta`)
 - Duplicate Post/Page
 - FareHarbor lazy API & `[fareharbor]` / `[lightframe]` shortcodes
 - Font Awesome 6.5.1 + `[fa]` shortcode
 - LocalBusiness JSON-LD schema
 - `[copyright]` & `[safe_email]` shortcodes
+
+## Header CTA Block (`grand-xp/header-cta`)
+
+The dynamic `grand-xp/header-cta` block in `parts/header.html` reads per-page CTA configuration from `grand-xp-core` (with a safe standalone fallback if the plugin is temporarily inactive):
+
+- Setting **`ge_header_cta_url`** on a Page or Post renders a standard link to that URL (relative or absolute) and omits the FareHarbor `onclick` Lightframe handler.
+- Pairing **`ge_header_cta_url`** with **`fh_cta_text`** customizes the button label.
+- When `ge_header_cta_url` is empty, the CTA resolves to `fh_item_id`, `fh_flow_id`, or the default FareHarbor flow (unless hidden via `ge_hide_header_cta`).
 
 ## Staging Cutover Checklist
 

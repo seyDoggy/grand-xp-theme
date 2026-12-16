@@ -164,6 +164,20 @@ function esc_url( $url ) {
 	return filter_var( (string) $url, FILTER_SANITIZE_URL );
 }
 
+function esc_url_raw( $url ) {
+	$url = trim( (string) $url );
+	if ( '' === $url ) {
+		return '';
+	}
+	if ( preg_match( '/^([a-zA-Z][a-zA-Z0-9+\-.]*):/', $url, $m ) ) {
+		$scheme = strtolower( $m[1] );
+		if ( ! in_array( $scheme, array( 'http', 'https', 'mailto', 'tel' ), true ) ) {
+			return '';
+		}
+	}
+	return filter_var( $url, FILTER_SANITIZE_URL );
+}
+
 function esc_attr( $text ) {
 	return htmlspecialchars( (string) $text, ENT_QUOTES, 'UTF-8' );
 }
@@ -245,9 +259,9 @@ function gxp_test_has_hook( $registry, $hook_name, $callback, $expected_priority
 function gxp_test_version_and_theme_json() {
 	$style = file_get_contents( ABSPATH . 'style.css' );
 	assert( false !== $style, 'style.css must be readable' );
-	assert( 1 === preg_match( '/^\s*Version:\s*1\.1\.0\s*$/m', $style ), 'style.css must declare Version: 1.1.0' );
+	assert( 1 === preg_match( '/^\s*Version:\s*1\.1\.1\s*$/m', $style ), 'style.css must declare Version: 1.1.1' );
 	assert( 1 === preg_match( '/^\s*Text Domain:\s*grand-xp-theme\s*$/m', $style ), 'style.css must declare Text Domain: grand-xp-theme' );
-	assert( '1.1.0' === wp_get_theme()->get( 'Version' ), 'wp_get_theme()->get("Version") must read 1.1.0 from style.css' );
+	assert( '1.1.1' === wp_get_theme()->get( 'Version' ), 'wp_get_theme()->get("Version") must read 1.1.1 from style.css' );
 
 	$theme_json_raw = file_get_contents( ABSPATH . 'theme.json' );
 	$theme_json     = json_decode( $theme_json_raw, true );
@@ -495,7 +509,7 @@ function gxp_test_functions_hooks_and_callbacks() {
 
 	gxp_theme_enqueue_styles();
 	assert( isset( $gxp_test_enqueued_styles['grand-xp-theme-style'] ), 'Main stylesheet handle must be enqueued' );
-	assert( '1.1.0' === $gxp_test_enqueued_styles['grand-xp-theme-style']['ver'], 'Enqueued stylesheet version must match style.css Version (1.1.0)' );
+	assert( '1.1.1' === $gxp_test_enqueued_styles['grand-xp-theme-style']['ver'], 'Enqueued stylesheet version must match style.css Version (1.1.1)' );
 
 	ob_start();
 	gxp_theme_preload_fonts();
@@ -513,10 +527,11 @@ function gxp_test_functions_hooks_and_callbacks() {
 	$default_cta_html    = gxp_theme_render_header_cta();
 	assert( false !== strpos( $default_cta_html, 'header-book-now' ), 'Default CTA must render button link' );
 	assert( false !== strpos( $default_cta_html, 'flow=1495255' ), 'Default fallback CTA must reference FareHarbor flow 1495255' );
+	assert( false !== strpos( $default_cta_html, 'onclick="' ), 'Default FareHarbor CTA must include onclick Lightframe handler' );
 	assert( in_array( 'has-sticky-cta', gxp_theme_add_cta_body_class( array() ), true ), 'body_class must include has-sticky-cta when CTA is active' );
 
 	$gxp_test_post_meta[10] = array( 'ge_hide_header_cta' => '1' );
-	assert( '' === gxp_theme_render_header_cta(), 'CTA must be suppressed when ge_hide_header_cta is set without item/flow override' );
+	assert( '' === gxp_theme_render_header_cta(), 'CTA must be suppressed when ge_hide_header_cta is set without item/flow/url override' );
 	assert( ! in_array( 'has-sticky-cta', gxp_theme_add_cta_body_class( array() ), true ), 'body_class must omit has-sticky-cta when CTA is suppressed' );
 
 	$gxp_test_post_meta[10] = array(
@@ -524,6 +539,37 @@ function gxp_test_functions_hooks_and_callbacks() {
 		'fh_item_id'         => '12345',
 	);
 	assert( '' !== gxp_theme_render_header_cta(), 'CTA must still render when fh_item_id overrides ge_hide_header_cta' );
+
+	// Custom ge_header_cta_url omits onclick handler, honors fh_cta_text, and overrides ge_hide_header_cta.
+	$gxp_test_post_meta[10] = array(
+		'ge_header_cta_url' => '/schools-and-groups/',
+	);
+	$custom_url_html        = gxp_theme_render_header_cta();
+	assert( '<div class="header-cta-wrapper"><a href="/schools-and-groups/" class="button header-book-now">Book Your Adventure</a></div>' === $custom_url_html, 'Custom ge_header_cta_url must render clean anchor without onclick attribute' );
+	assert( false === strpos( $custom_url_html, 'onclick=' ), 'Custom ge_header_cta_url must omit onclick attribute completely' );
+	assert( in_array( 'has-sticky-cta', gxp_theme_add_cta_body_class( array() ), true ), 'body_class must include has-sticky-cta when ge_header_cta_url is active' );
+
+	$gxp_test_post_meta[10] = array(
+		'ge_hide_header_cta' => '1',
+		'ge_header_cta_url'  => 'https://grand-experiences.com/contact-us/',
+		'fh_cta_text'        => 'Contact Us',
+	);
+	$custom_override_html   = gxp_theme_render_header_cta();
+	assert( '<div class="header-cta-wrapper"><a href="https://grand-experiences.com/contact-us/" class="button header-book-now">Contact Us</a></div>' === $custom_override_html, 'Custom ge_header_cta_url must override ge_hide_header_cta and honor fh_cta_text' );
+
+	// Disallowed URL scheme in ge_header_cta_url must be ignored.
+	$gxp_test_post_meta[10] = array(
+		'ge_hide_header_cta' => '1',
+		'ge_header_cta_url'  => 'javascript:alert(1)',
+	);
+	assert( '' === gxp_theme_render_header_cta(), 'Disallowed URL scheme must not override ge_hide_header_cta' );
+
+	$gxp_test_post_meta[10] = array(
+		'ge_header_cta_url' => 'javascript:alert(1)',
+	);
+	$invalid_url_fallback   = gxp_theme_render_header_cta();
+	assert( false !== strpos( $invalid_url_fallback, 'flow=1495255' ), 'Disallowed URL scheme must fall back to default FareHarbor CTA' );
+	assert( false === strpos( $invalid_url_fallback, 'javascript:' ), 'Disallowed URL scheme must never appear in rendered CTA href' );
 
 	// Mobile 3-line hamburger SVG replacement.
 	$nav_markup = '<nav><button class="wp-block-navigation__responsive-container-open"><svg><rect /></svg></button></nav>';
