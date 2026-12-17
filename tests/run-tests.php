@@ -259,9 +259,11 @@ function gxp_test_has_hook( $registry, $hook_name, $callback, $expected_priority
 function gxp_test_version_and_theme_json() {
 	$style = file_get_contents( ABSPATH . 'style.css' );
 	assert( false !== $style, 'style.css must be readable' );
-	assert( 1 === preg_match( '/^\s*Version:\s*1\.1\.1\s*$/m', $style ), 'style.css must declare Version: 1.1.1' );
+	assert( 1 === preg_match( '/^\s*Version:\s*1\.1\.2\s*$/m', $style ), 'style.css must declare Version: 1.1.2' );
 	assert( 1 === preg_match( '/^\s*Text Domain:\s*grand-xp-theme\s*$/m', $style ), 'style.css must declare Text Domain: grand-xp-theme' );
-	assert( '1.1.1' === wp_get_theme()->get( 'Version' ), 'wp_get_theme()->get("Version") must read 1.1.1 from style.css' );
+	assert( '1.1.2' === wp_get_theme()->get( 'Version' ), 'wp_get_theme()->get("Version") must read 1.1.2 from style.css' );
+	assert( false !== strpos( $style, '.wp-block-group.alignfull.has-background:has(> .wp-block-cover:first-child)' ), 'style.css must zero top padding on alignfull background Group wrappers starting with a Cover block' );
+	assert( false !== strpos( $style, 'margin-left: calc(var(--wp--style--root--padding-left, 1.25rem) * -1) !important;' ), 'style.css must bleed hero Cover blocks edge-to-edge across root padding' );
 
 	$theme_json_raw = file_get_contents( ABSPATH . 'theme.json' );
 	$theme_json     = json_decode( $theme_json_raw, true );
@@ -509,7 +511,7 @@ function gxp_test_functions_hooks_and_callbacks() {
 
 	gxp_theme_enqueue_styles();
 	assert( isset( $gxp_test_enqueued_styles['grand-xp-theme-style'] ), 'Main stylesheet handle must be enqueued' );
-	assert( '1.1.1' === $gxp_test_enqueued_styles['grand-xp-theme-style']['ver'], 'Enqueued stylesheet version must match style.css Version (1.1.1)' );
+	assert( '1.1.2' === $gxp_test_enqueued_styles['grand-xp-theme-style']['ver'], 'Enqueued stylesheet version must match style.css Version (1.1.2)' );
 
 	ob_start();
 	gxp_theme_preload_fonts();

@@ -4,7 +4,7 @@ Theme URI: https://grand-experiences.com
 Author: Adam Merrifield
 Author URI: https://grand-experiences.com
 Description: Lightweight standalone WordPress block theme for Grand Experiences. Zero WooCommerce or Storefront dependencies; uses self-hosted Source Sans 3 and native theme.json layout.
-Version: 1.1.1
+Version: 1.1.2
 Requires at least: 6.5
 Tested up to: 7.0
 Requires PHP: 7.4
@@ -147,6 +147,42 @@ h6 svg.svg-inline--fa {
 .ge-product-header > .wp-block-group.alignfull {
 	padding-left: var(--wp--style--root--padding-left, 1.25rem);
 	padding-right: var(--wp--style--root--padding-right, 1.25rem);
+}
+
+/* Flush edge-to-edge Cover heroes inside full-width background Group wrappers */
+:is(.entry-content, .is-root-container) > .wp-block-group.alignfull.has-background:has(> .wp-block-cover:first-child),
+:is(.entry-content, .is-root-container) > .wp-block-group.alignfull.has-background:has(> .wp-block-group__inner-container > .wp-block-cover:first-child) {
+	padding-top: 0;
+}
+
+:is(.entry-content, .is-root-container) > .wp-block-group.alignfull.has-background:has(> .wp-block-cover:last-child),
+:is(.entry-content, .is-root-container) > .wp-block-group.alignfull.has-background:has(> .wp-block-group__inner-container > .wp-block-cover:last-child) {
+	padding-bottom: 0;
+}
+
+:is(.entry-content, .is-root-container) > .wp-block-group.alignfull.has-background:not(.has-global-padding):has(> .wp-block-cover),
+:is(.entry-content, .is-root-container) > .wp-block-group.alignfull.has-background:not(.has-global-padding):has(> .wp-block-group__inner-container > .wp-block-cover) {
+	padding-left: var(--wp--style--root--padding-left, 1.25rem);
+	padding-right: var(--wp--style--root--padding-right, 1.25rem);
+}
+
+:is(.entry-content, .is-root-container) > .wp-block-group.alignfull.has-background > .wp-block-group__inner-container:has(> .wp-block-cover) {
+	max-width: none;
+}
+
+:is(.entry-content, .is-root-container) > .wp-block-group.alignfull.has-background:not([style*="padding-left"]) > .wp-block-cover:is(.alignfull, :first-child),
+:is(.entry-content, .is-root-container) > .wp-block-group.alignfull.has-background:not([style*="padding-left"]) > .wp-block-group__inner-container > .wp-block-cover:is(.alignfull, :first-child) {
+	max-width: none;
+	width: auto;
+	margin-left: calc(var(--wp--style--root--padding-left, 1.25rem) * -1) !important;
+	margin-right: calc(var(--wp--style--root--padding-right, 1.25rem) * -1) !important;
+}
+
+:is(.entry-content, .is-root-container) > .wp-block-group.alignfull.has-background > .wp-block-cover:first-child,
+:is(.entry-content, .is-root-container) > .wp-block-group.alignfull.has-background > .wp-block-group__inner-container > .wp-block-cover:first-child {
+	max-width: none;
+	margin-block-start: 0;
+	margin-top: 0;
 }
 
 /* Preserve Storefront Cover Hero H1 visual scale */
