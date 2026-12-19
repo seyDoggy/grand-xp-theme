@@ -259,9 +259,9 @@ function gxp_test_has_hook( $registry, $hook_name, $callback, $expected_priority
 function gxp_test_version_and_theme_json() {
 	$style = file_get_contents( ABSPATH . 'style.css' );
 	assert( false !== $style, 'style.css must be readable' );
-	assert( 1 === preg_match( '/^\s*Version:\s*1\.1\.2\s*$/m', $style ), 'style.css must declare Version: 1.1.2' );
+	assert( 1 === preg_match( '/^\s*Version:\s*1\.1\.3\s*$/m', $style ), 'style.css must declare Version: 1.1.3' );
 	assert( 1 === preg_match( '/^\s*Text Domain:\s*grand-xp-theme\s*$/m', $style ), 'style.css must declare Text Domain: grand-xp-theme' );
-	assert( '1.1.2' === wp_get_theme()->get( 'Version' ), 'wp_get_theme()->get("Version") must read 1.1.2 from style.css' );
+	assert( '1.1.3' === wp_get_theme()->get( 'Version' ), 'wp_get_theme()->get("Version") must read 1.1.3 from style.css' );
 	assert( false !== strpos( $style, '.wp-block-group.alignfull.has-background:has(> .wp-block-cover:first-child)' ), 'style.css must zero top padding on alignfull background Group wrappers starting with a Cover block' );
 	assert( false !== strpos( $style, 'margin-left: calc(var(--wp--style--root--padding-left, 1.25rem) * -1) !important;' ), 'style.css must bleed hero Cover blocks edge-to-edge across root padding' );
 
@@ -511,7 +511,7 @@ function gxp_test_functions_hooks_and_callbacks() {
 
 	gxp_theme_enqueue_styles();
 	assert( isset( $gxp_test_enqueued_styles['grand-xp-theme-style'] ), 'Main stylesheet handle must be enqueued' );
-	assert( '1.1.2' === $gxp_test_enqueued_styles['grand-xp-theme-style']['ver'], 'Enqueued stylesheet version must match style.css Version (1.1.2)' );
+	assert( '1.1.3' === $gxp_test_enqueued_styles['grand-xp-theme-style']['ver'], 'Enqueued stylesheet version must match style.css Version (1.1.3)' );
 
 	ob_start();
 	gxp_theme_preload_fonts();
@@ -528,7 +528,8 @@ function gxp_test_functions_hooks_and_callbacks() {
 	$gxp_test_post_meta  = array();
 	$default_cta_html    = gxp_theme_render_header_cta();
 	assert( false !== strpos( $default_cta_html, 'header-book-now' ), 'Default CTA must render button link' );
-	assert( false !== strpos( $default_cta_html, 'flow=1495255' ), 'Default fallback CTA must reference FareHarbor flow 1495255' );
+	assert( false !== strpos( $default_cta_html, 'flow=1566060' ), 'Default fallback CTA must reference FareHarbor flow 1566060' );
+	assert( false !== strpos( $default_cta_html, 'flow: 1566060' ), 'Default fallback CTA onclick must reference FareHarbor flow 1566060' );
 	assert( false !== strpos( $default_cta_html, 'onclick="' ), 'Default FareHarbor CTA must include onclick Lightframe handler' );
 	assert( in_array( 'has-sticky-cta', gxp_theme_add_cta_body_class( array() ), true ), 'body_class must include has-sticky-cta when CTA is active' );
 
@@ -570,7 +571,7 @@ function gxp_test_functions_hooks_and_callbacks() {
 		'ge_header_cta_url' => 'javascript:alert(1)',
 	);
 	$invalid_url_fallback   = gxp_theme_render_header_cta();
-	assert( false !== strpos( $invalid_url_fallback, 'flow=1495255' ), 'Disallowed URL scheme must fall back to default FareHarbor CTA' );
+	assert( false !== strpos( $invalid_url_fallback, 'flow=1566060' ), 'Disallowed URL scheme must fall back to default FareHarbor CTA' );
 	assert( false === strpos( $invalid_url_fallback, 'javascript:' ), 'Disallowed URL scheme must never appear in rendered CTA href' );
 
 	// Mobile 3-line hamburger SVG replacement.

@@ -72,8 +72,8 @@ function gxp_theme_get_cta_config() {
 
 	return array(
 		'text'    => 'Book Your Adventure',
-		'url'     => 'https://fareharbor.com/embeds/book/grand-experiences/?full-items=yes&flow=1495255',
-		'onclick' => "return !(window.FH && FH.open({ shortname: 'grand-experiences', fallback: 'simple', fullItems: 'yes', flow: 1495255, view: 'items' }));",
+		'url'     => 'https://fareharbor.com/embeds/book/grand-experiences/?full-items=yes&flow=1566060',
+		'onclick' => "return !(window.FH && FH.open({ shortname: 'grand-experiences', fallback: 'simple', fullItems: 'yes', flow: 1566060, view: 'items' }));",
 	);
 }
 
